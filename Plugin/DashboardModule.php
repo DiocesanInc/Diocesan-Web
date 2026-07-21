@@ -157,57 +157,38 @@ class DashboardModule
             <div class="welcome-panel-column">
                 <h3>Manage Your Site:</h3>
                 <ul>
-                    <li><a href="<?php echo get_edit_post_link(get_option('page_on_front')); ?>"
-                            class="welcome-icon welcome-edit-page">Edit your Home Page</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-add-a-new-page-to-my-website/"
-                            target="_blank" class="welcome-icon welcome-add-page">Add Additional Pages</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/wordpress-basics-terminology/" target="_blank"
-                            class="welcome-icon welcome-widgets-menus">Wordpress Basics</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-schedule-a-post/" target="_blank"
-                            class="welcome-icon dashicons-welcome-add-page">Adding and Scheduling a Post</a></li>
+                    <li><a href="<?php echo get_edit_post_link(get_option('page_on_front')); ?>" class="welcome-icon welcome-edit-page">Edit your Home Page</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-add-a-new-page-to-my-website/" target="_blank" class="welcome-icon welcome-add-page">Add Additional Pages</a></li>
+                    <li><a href="https://diocesan.com/docs-web/wordpress-basics-terminology/" target="_blank" class="welcome-icon welcome-widgets-menus">Wordpress Basics</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-schedule-a-post/" target="_blank" class="welcome-icon dashicons-welcome-add-page">Adding and Scheduling a Post</a></li>
                     <li><a href="/" class="welcome-icon welcome-view-site">View your site</a></li>
                 </ul>
             </div>
             <div class="welcome-panel-column">
                 <h3>Popular Help Articles:</h3>
                 <ul>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-upload-documents-to-my-website/"
-                            target="_blank" class="welcome-icon dashicons-upload">Uploading Documents</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-add-pages-to-my-menu/" target="_blank"
-                            class="welcome-icon dashicons-menu">Adding Pages to a Menu</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-add-a-youtube-vimeo-video-to-my-page-post/"
-                            target="_blank" class="welcome-icon dashicons-video-alt3">Adding a YouTube or Vimeo
-                            Video</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-add-an-image-to-my-page-post/"
-                            target="_blank" class="welcome-icon dashicons-format-image">Adding an Image to your
-                            Pages/Posts</a></li>
-                    <li><a href="https://diocesan.com/knowledge-base/how-do-i-use-columns-in-gutenberg/" target="_blank"
-                            class="welcome-icon dashicons-columns">Columns Block</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-upload-documents-to-my-website/" target="_blank" class="welcome-icon dashicons-upload">Uploading Documents</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-add-pages-to-my-menu/https://diocesan.com/knowledge-base/how-do-i-add-pages-to-my-menu/" target="_blank" class="welcome-icon dashicons-menu">Adding Pages to a Menu</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-add-a-youtube-vimeo-video-to-my-page-post/" target="_blank" class="welcome-icon dashicons-video-alt3">Adding a YouTube or Vimeo Video</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-add-an-image-to-my-page-post/" target="_blank" class="welcome-icon dashicons-format-image">Adding an Image to your Pages/Posts</a></li>
+                    <li><a href="https://diocesan.com/docs-web/how-do-i-use-columns-in-gutenberg/" target="_blank" class="welcome-icon dashicons-columns">Columns Block</a></li>
                 </ul>
             </div>
             <div class="welcome-panel-column">
                 <h3>Knowledgebase Topics:</h3>
                 <ul>
-                    <li><a href="https://diocesan.com/article-categories/menu-web/" target="_blank"
-                            class="welcome-icon dashicons-menu">Menus</a></li>
-                    <li><a href="https://diocesan.com/article-categories/pages-posts-web/" target="_blank"
-                            class="welcome-icon dashicons-admin-page">Pages & Posts</a></li>
-                    <li><a href="https://diocesan.com/article-categories/image-gallery-envira-web/" target="_blank"
-                            class="welcome-icon dashicons-format-gallery">Galleries</a></li>
-                    <li><a href="https://diocesan.com/article-categories/forms-web/" target="_blank"
-                            class="welcome-icon dashicons-forms">Forms</a></li>
+                    <li><a href="https://diocesan.com/docs-web/category/menu/" target="_blank" class="welcome-icon dashicons-menu">Menus</a></li>
+                    <li><a href="https://diocesan.com/docs-web/category/pages-posts/" target="_blank" class="welcome-icon dashicons-admin-page">Pages & Posts</a></li>
+                    <li><a href="https://diocesan.com/docs-web/category/image-gallery-envira/" target="_blank" class="welcome-icon dashicons-format-gallery">Galleries</a></li>
+                    <li><a href="https://diocesan.com/docs-web/category/forms/" target="_blank" class="welcome-icon dashicons-forms">Forms</a></li>
                 </ul>
             </div>
             <div class="welcome-panel-column welcome-panel-last">
                 <h3>Additional Support:</h3>
                 <ul>
-                    <li><a href="https://diocesan.com/article-categories/web/" target="_blank"
-                            class="welcome-icon welcome-learn-more">Visit the Knowledgebase</a></li>
-                    <li><a href="mailto:websupport@diocesan.com?subject=Support%20Request%20for%20<?php echo get_bloginfo('name'); ?>&body=<?php echo home_url(); ?>"
-                            target="_blank" class="welcome-icon dashicons-email">Email Us at websupport@diocesan.com</a>
-                    </li>
-                    <li><a href="tel:1-800-994-9817" class="welcome-icon dashicons-phone">Give us a Call at (800)
-                            994-9817</a></li>
+                    <li><a href="https://diocesan.com/docs-web/" target="_blank" class="welcome-icon welcome-learn-more">Visit the Knowledgebase</a></li>
+                    <li><a href="mailto:websupport@diocesan.com?subject=Support%20Request%20for%20<?php echo get_bloginfo('name'); ?>&body=<?php echo home_url(); ?>"  target="_blank" class="welcome-icon dashicons-email">Email Us at websupport@diocesan.com</a></li>
+                    <li><a href="tel:1-800-994-9817" class="welcome-icon dashicons-phone">Give us a Call at (800) 994-9817</a></li>
                 </ul>
             </div>
         </div>
