@@ -4,7 +4,7 @@
 Plugin Name: Diocesan Web
 Plugin URI: http://www.diocesan.com
 Description: Built in support for Diocesan web clients
-Version: 1.5.1
+Version: 1.6
 Author: Diocesan
 Author URI: http://www.diocesan.com
 License: GPLv2
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) exit;
 // constants
 define('DIOCESAN_WEB_ROOT', __FILE__);
 define('DIOCESAN_WEB_DIR', __DIR__);
-define('DIOCESAN_WEB_VER', '1.5');
+define('DIOCESAN_WEB_VER', '1.6');
 define('DIOCESAN_WEB_PLUGIN', plugin_basename(__FILE__));
 
 // autoload plugin classes
