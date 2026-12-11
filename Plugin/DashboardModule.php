@@ -10,12 +10,16 @@ class DashboardModule
 
 	private $widgetTitle;
 	private $widgetSlug;
+	private $dpiNoticeUrl = 'https://help.diocesanweb.com/notifications5.php';
 
 	/**
 	 *
 	 */
 	public function __construct(array $config)
 	{
+		// In your constructor (must run on all admin requests, not just the dashboard):
+		#add_action('wp_ajax_dpi_get_notice', [$this, 'dpi_ajax_get_notice']);
+			
 		if (!empty($config)) {
 			$this->widgetTitle = $config['widgetTitle'];
 			$this->widgetSlug = 'dpi_' . strtolower(str_replace(' ', '_', $this->widgetTitle));
@@ -33,7 +37,7 @@ class DashboardModule
 
 			add_action('admin_footer', [$this, 'dpi_custom_dashboard_widget']);
 
-			#add_action( 'wp_ajax_diocesan_web_send_message', 'diocesan_web_send_message' );
+			add_action( 'wp_ajax_diocesan_web_send_message', 'diocesan_web_send_message' );
 
 			return $this;
 		}
@@ -116,6 +120,33 @@ class DashboardModule
 		remove_meta_box('dashboard_right_now', 'dashboard', 'normal');
 		remove_meta_box('dashboard_activity', 'dashboard', 'normal'); //since 3.8
 	}
+	
+	public function dpi_ajax_get_notice() {
+		check_ajax_referer('dpi_notice');
+		if (!current_user_can('read')) {
+			wp_send_json_error();
+		}
+
+		$html = get_transient('dpi_notice_html');
+
+		if ($html === false) { // note: '' is a valid cached "no notice" value
+			$r = wp_remote_get($this->dpiNoticeUrl, [
+				'timeout'     => 3,
+				'redirection' => 2,
+			]);
+
+			if (!is_wp_error($r) && wp_remote_retrieve_response_code($r) === 200) {
+				$html = wp_kses_post(wp_remote_retrieve_body($r));
+				set_transient('dpi_notice_html', $html, 30 * MINUTE_IN_SECONDS);
+			} else {
+				$html = '';
+				// Negative cache so a down server isn't retried on every load
+				set_transient('dpi_notice_html', '', 5 * MINUTE_IN_SECONDS);
+			}
+		}
+
+		wp_send_json_success(['html' => $html]);
+	}
 
 
 	public function dpi_custom_dashboard_widget()
@@ -128,18 +159,19 @@ class DashboardModule
 
 ?>
 
-<?php
-		$noticeURL = "http://help.diocesanweb.com/notifications.php";
-
-		// Use get_headers() function
-		$headers = @get_headers($noticeURL);
-
-		// Use condition to check the existence of URL
-		if ($headers && strpos($headers[0], '200')) {
-			echo file_get_contents($noticeURL);
+<div id="diocesan-notices"></div>
+<script>
+jQuery(function($) {
+	$.post(ajaxurl, {
+		action: 'dpi_get_notice',
+		_wpnonce: '<?php echo esc_js(wp_create_nonce('dpi_notice')); ?>'
+	}, function(res) {
+		if (res && res.success && res.data.html) {
+			$('#diocesan-notices').html(res.data.html);
 		}
-
-		?>
+	});
+});
+</script>
 
 <div id="diocesan-web-support" class="welcome-panel" style="display: none;">
 
@@ -197,8 +229,10 @@ class DashboardModule
 <script>
 jQuery(document).ready(function($) {
     $('#welcome-panel').after($('#diocesan-web-support').show());
+	$('#welcome-panel').after($('#diocesan-notices').show());	
 });
 </script>
 
 <?php }
 }
+
