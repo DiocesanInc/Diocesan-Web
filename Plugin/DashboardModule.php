@@ -11,6 +11,7 @@ class DashboardModule
 	private $widgetTitle;
 	private $widgetSlug;
 	private $dpiNoticeUrl = 'https://help.diocesanweb.com/notifications5.php';
+	private $notices_enabled = false;
 
 	/**
 	 *
@@ -18,7 +19,7 @@ class DashboardModule
 	public function __construct(array $config)
 	{
 		// In your constructor (must run on all admin requests, not just the dashboard):
-		#add_action('wp_ajax_dpi_get_notice', [$this, 'dpi_ajax_get_notice']);
+		add_action('wp_ajax_dpi_get_notice', [$this, 'dpi_ajax_get_notice']);
 			
 		if (!empty($config)) {
 			$this->widgetTitle = $config['widgetTitle'];
@@ -122,7 +123,13 @@ class DashboardModule
 	}
 	
 	public function dpi_ajax_get_notice() {
+		
+		if (!$this->notices_enabled) {
+			wp_send_json_error();
+		}
+	
 		check_ajax_referer('dpi_notice');
+		
 		if (!current_user_can('read')) {
 			wp_send_json_error();
 		}
@@ -159,6 +166,7 @@ class DashboardModule
 
 ?>
 
+<?php if ($this->notices_enabled) : ?>
 <div id="diocesan-notices"></div>
 <script>
 jQuery(function($) {
@@ -172,6 +180,7 @@ jQuery(function($) {
 	});
 });
 </script>
+<?php endif; ?>
 
 <div id="diocesan-web-support" class="welcome-panel" style="display: none;">
 
@@ -235,4 +244,3 @@ jQuery(document).ready(function($) {
 
 <?php }
 }
-
